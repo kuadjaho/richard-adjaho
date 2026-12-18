@@ -1,5 +1,5 @@
 // main.js — Orchestration : rendu des sections, bibliothèque, chiffres,
-// données ouvertes, IntersectionObserver et barre de lecture.
+// IntersectionObserver et barre de lecture.
 (function () {
   "use strict";
 
@@ -64,34 +64,6 @@
       </article>`;
       })
       .join("");
-  }
-
-  // ---------- VIII. Données ouvertes ----------
-  function rendreDonnees() {
-    const pre = document.getElementById("json-brut");
-    pre.textContent = JSON.stringify(window.HERITAGE, null, 2);
-
-    const notes = document.getElementById("notes-methodo");
-    notes.innerHTML = window.HERITAGE.notes_methodologiques
-      .map((n) => `<li class="text-sm leading-relaxed text-gray-600">${esc(n)}</li>`)
-      .join("");
-
-    document.getElementById("btn-copier").addEventListener("click", async (e) => {
-      await navigator.clipboard.writeText(JSON.stringify(window.HERITAGE, null, 2));
-      e.target.textContent = "Copié ✓";
-      setTimeout(() => (e.target.textContent = "Copier le JSON"), 2000);
-    });
-    const telecharger = (nom, objet) => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(objet, null, 2)], { type: "application/json" }));
-      a.download = nom;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    };
-    document.getElementById("btn-dl-heritage").addEventListener("click", () =>
-      telecharger("richard_adjaho_heritage.json", window.HERITAGE));
-    document.getElementById("btn-dl-photos").addEventListener("click", () =>
-      telecharger("photos_catalog.json", window.PHOTOS));
   }
 
   // ---------- Révélation au défilement ----------
@@ -198,7 +170,7 @@
   function signalerPanne(conteneur) {
     if (!conteneur) return;
     conteneur.innerHTML = `<p class="panne-section">Cette section n'a pas pu s'afficher.
-      Son contenu reste consultable dans la section « Données », en bas de page.</p>`;
+      Rechargez la page pour réessayer.</p>`;
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -210,14 +182,13 @@
       ["hommages-conteneur", () => window.rendreHommages($("hommages-conteneur"))],
       ["bibliotheque-conteneur", () => rendreBibliotheque($("bibliotheque-conteneur"))],
       ["galerie-conteneur", () => window.rendreGalerie($("galerie-conteneur"))],
-      ["donnees", () => rendreDonnees()],
     ];
 
     try { menuMobile(); } catch (err) { console.error("Menu mobile :", err); }
     for (const [id, rendre] of sections) {
       try { rendre(); } catch (err) {
         console.error(`Section « ${id} » non affichée :`, err);
-        if (id !== "donnees") signalerPanne($(id));
+        signalerPanne($(id));
       }
     }
     try { sectionActive(); } catch (err) { console.error("Section active :", err); }

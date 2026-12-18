@@ -11,7 +11,7 @@ base du site web hommage.
 
 | Élément | Contenu |
 |---------|---------|
-| `index.html` | **Le site mémorial** — single page « magazine » : ouverture, chiffres, chronologie interactive (11 étapes), témoignage long-format, hommages, bibliothèque, galerie avec traces d'archives, données ouvertes |
+| `index.html` | **Le site mémorial** — single page « magazine » : ouverture, chiffres, chronologie interactive (11 étapes), témoignage long-format, hommages, bibliothèque, galerie avec traces d'archives |
 | `assets/images/` | Photos vérifiées par empreinte SHA-256 |
 | `assets/css/` · `assets/js/` | Styles sur-mesure et modules natifs (timeline, galerie, témoignages, orchestration) — Tailwind via CDN, zéro framework |
 | `data/` | Données structurées — `richard_adjaho_heritage.json` (corpus principal, schéma v2.0) et `photos_catalog.json` (catalogue photos + bilan de récolte) |

@@ -63,8 +63,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- Tailwind compilé localement (seules les classes réellement utilisées) puis palette du mémorial -->
-<link rel="stylesheet" href="assets/css/tailwind.css?v=5">
-<link rel="stylesheet" href="assets/css/memorial.css?v=6">
+<link rel="stylesheet" href="assets/css/tailwind.css?v=6">
+<link rel="stylesheet" href="assets/css/memorial.css?v=7">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🕊️</text></svg>">
 </head>
 
@@ -100,7 +100,6 @@ document.addEventListener("DOMContentLoaded", function () {
       <a href="#hommages" class="hover:text-foret">Hommages</a>
       <a href="#bibliotheque" class="hover:text-foret">L'œuvre écrite</a>
       <a href="#galerie" class="hover:text-foret">Galerie</a>
-      <a href="#donnees" class="hover:text-foret">Données</a>
     </div>
     <button id="bouton-menu" class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">
       <span class="bouton-menu-icone" aria-hidden="true"></span>Menu</button>
@@ -112,7 +111,6 @@ document.addEventListener("DOMContentLoaded", function () {
       <li><a href="#hommages">Hommages</a></li>
       <li><a href="#bibliotheque">L'œuvre écrite</a></li>
       <li><a href="#galerie">Galerie</a></li>
-      <li><a href="#donnees">Données</a></li>
     </ul>
   </div>
 </nav>
@@ -228,41 +226,6 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </section>
 
-<!-- ===================== VIII. DONNÉES OUVERTES ===================== -->
-<section id="donnees" class="scroll-mt-20 bg-encre text-gray-200">
-  <div class="mx-auto max-w-6xl px-5 py-20">
-    <header class="reveal mb-10 max-w-2xl">
-      <p class="text-xs font-semibold uppercase tracking-[0.35em] text-[--or]">Données ouvertes</p>
-      <h2 class="mt-3 font-serif text-3xl font-bold text-white md:text-4xl">Le corpus, en clair</h2>
-      <p class="mt-3 text-[0.95rem] leading-relaxed text-gray-400">
-        Ce site est intégralement généré depuis un corpus JSON versionné,
-        validé par un schéma <span class="text-gray-200">Pydantic v2</span> (version 2.0).
-        Collecte documentaire de juillet 2026, citations retranscrites mot pour mot,
-        ponctuation normalisée.</p>
-    </header>
-
-    <div class="reveal mb-6 flex flex-wrap items-center gap-3 no-print">
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-[#1d2b22] px-3 py-1 text-xs font-medium text-emerald-300">
-        ✓ Schéma v2.0 · validé Pydantic</span>
-      <button id="btn-copier" class="rounded-lg bg-foret px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-900">Copier le JSON</button>
-      <button id="btn-dl-heritage" class="rounded-lg border border-gray-600 px-4 py-2 text-xs font-semibold hover:border-gray-400">Télécharger richard_adjaho_heritage.json</button>
-      <button id="btn-dl-photos" class="rounded-lg border border-gray-600 px-4 py-2 text-xs font-semibold hover:border-gray-400">Télécharger photos_catalog.json</button>
-    </div>
-
-    <details class="reveal group">
-      <summary class="cursor-pointer text-sm text-gray-400 hover:text-gray-200 no-print">
-        <span class="group-open:hidden">Afficher le JSON brut ▸</span><span class="hidden group-open:inline">Masquer le JSON brut ▾</span></summary>
-      <pre id="json-brut" class="json-pre mt-4" tabindex="0" aria-label="Corpus JSON brut"></pre>
-    </details>
-
-    <details class="reveal mt-6 group">
-      <summary class="cursor-pointer text-sm text-gray-400 hover:text-gray-200">
-        <span class="group-open:hidden">Notes méthodologiques ▸</span><span class="hidden group-open:inline">Notes méthodologiques ▾</span></summary>
-      <ul id="notes-methodo" class="mt-4 list-disc space-y-2 pl-5 [&>li]:text-gray-400"></ul>
-    </details>
-  </div>
-</section>
-
 </main>
 
 <!-- ===================== PIED ===================== -->
@@ -292,6 +255,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="assets/js/timeline.js?v=5"></script>
 <script src="assets/js/gallery.js?v=4"></script>
 <script src="assets/js/temoignages.js?v=6"></script>
-<script src="assets/js/main.js?v=6"></script>
+<script src="assets/js/main.js?v=7"></script>
 </body>
 </html>

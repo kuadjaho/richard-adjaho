@@ -288,18 +288,6 @@ dialog.lightbox img { max-height: 72vh; width: auto; max-width: 100%; margin: 0 
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 
-/* ---------- JSON viewer ---------- */
-.json-pre {
-  background: #101418;
-  color: #d7e0ea;
-  font-size: 0.74rem;
-  line-height: 1.5;
-  max-height: 60vh;
-  overflow: auto;
-  border-radius: 0.75rem;
-  padding: 1.25rem;
-}
-
 /* ---------- Impression ---------- */
 @media print {
   .barre-lecture, nav, .no-print, .commemoration { display: none !important; }
