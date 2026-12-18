@@ -414,5 +414,5 @@ summary::-webkit-details-marker { display: none; }
 .parcours{list-style:none;margin-left:0;padding:0;max-width:32rem;display:grid;gap:.55rem}
 .parcours li{position:relative;padding-left:1.35rem;font-family:"Playfair Display",Georgia,serif;font-size:1.02rem;line-height:1.45;color:var(--encre)}
 .parcours li::before{content:"";position:absolute;left:.15rem;top:.62em;width:7px;height:7px;background:var(--or);transform:rotate(45deg)}
-.parcours .annees{color:var(--encre-2);font-variant-numeric:lining-nums}
+.parcours .annees{white-space:nowrap;color:var(--encre-2);font-variant-numeric:lining-nums}
 @media (max-width:759px){.parcours li{font-size:.98rem}}
