@@ -1,5 +1,5 @@
 // GÉNÉRÉ PAR scripts/build_data.py — NE PAS ÉDITER À LA MAIN.
-// Source : data/richard_adjaho_heritage.json + data/photos_catalog.json (build du 2026-07-08)
+// Source : data/richard_adjaho_heritage.json + data/photos_catalog.json (build du 2026-12-18)
 window.HERITAGE = {
  "schema_version": "2.0",
  "identite": {
@@ -63,7 +63,7 @@ window.HERITAGE = {
   {
    "periode": "1978-1984",
    "type_periode": "haut_fonctionnaire",
-   "poste": "Directeur des études et de la planification au Ministère des Finances ; administrateur de la BOAD et de la Société des ciments d'Onigbolo ; Président du CA de la Banque béninoise de développement (BBD, 1982-1984)",
+   "poste": "Directeur des études et de la planification au Ministère des Finances ; administrateur de la BOAD et de la Société des ciments d'Onigbolo ; Président du Conseil d'administration de la Banque béninoise de développement (BBD, 1982-1984)",
    "institution": "Ministère des Finances (ministre Isidore Amoussou), BOAD, BBD",
    "contexte_historique": "Régime PRPB (marxiste-léniniste). Il traverse toute la période sans être encarté au Parti et sans être épinglé par une commission d'enquête, « un exploit » selon la presse.",
    "realisations_cles": [
@@ -76,7 +76,7 @@ window.HERITAGE = {
   {
    "periode": "1984-1990",
    "type_periode": "haut_fonctionnaire",
-   "poste": "Directeur général au Ministère du Commerce, de l'Artisanat et du Tourisme ; Président du CA de la Sonacop",
+   "poste": "Directeur général au Ministère du Commerce, de l'Artisanat et du Tourisme ; Président du Conseil d'administration de la Sonacop",
    "institution": "Ministère du Commerce (ministres successifs : Gado Guiriguissou, Soulé Dankoro, Amos Elegbé), Sonacop",
    "contexte_historique": "Fin du régime PRPB, crise économique de 1989 (salaires, pensions et bourses impayés pendant sept mois).",
    "realisations_cles": [
@@ -180,7 +180,7 @@ window.HERITAGE = {
    "type_periode": "elu_local",
    "poste": "Deuxième adjoint au Maire de Cotonou, chargé des questions domaniales, foncières et de sécurité",
    "institution": "Mairie de Cotonou (maire : Nicéphore Soglo)",
-   "contexte_historique": "Candidat naturel de la RB à la mairie, finalement 2e adjoint (mars 2003 - déc. 2005). L'expérience lui fait constater que la décentralisation est « mal partie » faute de transfert des compétences aux communes.",
+   "contexte_historique": "Candidat naturel de la RB à la mairie, finalement 2e adjoint (de mars 2003 à décembre 2005). L'expérience lui fait constater que la décentralisation est « mal partie » faute de transfert des compétences aux communes.",
    "realisations_cles": [
     "Gestion des questions domaniales, foncières et de sécurité de la plus grande ville du pays",
     "Article « Gouvernance locale : la décentralisation béninoise en panne » (2005), intégré au recueil Bonne gouvernance au Bénin"
@@ -319,7 +319,7 @@ window.HERITAGE = {
    "pages": 148,
    "isbn": "9782909130781",
    "co_auteur": null,
-   "resume_analytique": "Recueil d'essais dont les bonnes feuilles furent prépubliées dans La Nouvelle Tribune et deux autres quotidiens. Thèmes du nuage lexical Google Books : administration béninoise, finances publiques, comptables publics, entreprises publiques, fraude douanière (entrepôts fictifs), création d'emplois, secteur informel, réformes, UEMOA, collectivités locales. Contient l'article « Gouvernance locale : la décentralisation béninoise en panne » (2005). NB : la fiche Google Books (id RFQWAQAAIAAJ) est mal titrée 'Kalétas, la mascarade' mais l'ISBN et le contenu correspondent bien à cet ouvrage.",
+   "resume_analytique": "Recueil d'essais dont les bonnes feuilles furent prépubliées dans La Nouvelle Tribune et deux autres quotidiens. Thèmes abordés : administration béninoise, finances publiques, comptables publics, entreprises publiques, fraude douanière (entrepôts fictifs), création d'emplois, secteur informel, réformes, UEMOA, collectivités locales. Contient l'article « Gouvernance locale : la décentralisation béninoise en panne » (2005). NB : la fiche Google Books (id RFQWAQAAIAAJ) est mal titrée 'Kalétas, la mascarade' mais l'ISBN et le contenu correspondent bien à cet ouvrage.",
    "piliers_gouvernance": [
     "Compétence et rigueur professionnelle",
     "Réforme de l'administration publique",
@@ -337,7 +337,7 @@ window.HERITAGE = {
   {
    "source": "La Nouvelle Tribune",
    "date_publication": "2009-12-21",
-   "titre_article": "Richard Adjaho a tiré sa révérence — Tout sur le parcours du disparu",
+   "titre_article": "Richard Adjaho a tiré sa révérence : tout sur le parcours du disparu",
    "auteur": "Benoît Mètonou",
    "extrait_citation": "Une nouvelle qui a semé torpeur, tristesse et pleurs dans le cœur de ses proches ainsi qu'au sein du monde politique. […] Quand on parle de Richard Adjaho, c'est également l'encre d'une plume au service du développement qui a coulé.",
    "url_origine": "https://lanouvelletribune.info/2009/12/richard-adjaho-a-tire-sa-reverence/"
@@ -377,7 +377,7 @@ window.HERITAGE = {
   {
    "source": "La Tribune de la Capitale",
    "date_publication": "2019-02-28",
-   "titre_article": "Portrait à titre posthume — Richard Adjaho, un ambassadeur du Bénin en France hors pair",
+   "titre_article": "Portrait à titre posthume : Richard Adjaho, un ambassadeur du Bénin en France hors pair",
    "auteur": "Bachirou Assouma",
    "extrait_citation": "« Il est jusque là, le meilleur ambassadeur du Bénin en France que notre pays ait connu » (Julien Sinzogan, plasticien). […] ce technocrate bon teint a marqué de façon positive son passage diplomatique en France à travers son humilité, son sens de l'écoute, son sens aigu de responsabilité, sa disponibilité permanente et son amour débordant pour ses compatriotes.",
    "url_origine": "https://web.archive.org/web/20190409144742/http://latribunedelacapitale.com/societe/4707-portrait-a-titre-posthume-richard-adjaho-un-ambassadeur-du-benin-en-france-hors-pair.html"
@@ -392,18 +392,16 @@ window.HERITAGE = {
   }
  ],
  "notes_methodologiques": [
-  "Correction majeure : les ouvrages sont publiés aux Éditions du Flamboyant (Cotonou), pas chez L'Harmattan.",
-  "Correction chronologique : Ministre de l'Intérieur 1991-1993 (pas 1991-1996) ; ambassadeur en France 1994-1996.",
-  "L'intitulé exact du ministère est 'Intérieur, Sécurité et Administration territoriale' ; certaines sources tardives disent 'Décentralisation'.",
-  "Sources non extraites automatiquement (JS) : La Nation, Tribune de la Capitale, Hub Rural — à récupérer via navigateur ou Wayback Machine.",
-  "Le corpus des décrets 1991-1993 reste à inventorier sur sgg.gouv.bj (crawl du pattern /doc/decret-{annee}-{num}/download).",
-  "Fiche Google Books RFQWAQAAIAAJ mal titrée ('Kalétas, la mascarade') mais ISBN 9782909130781 = Bonne gouvernance au Bénin.",
-  "Collecte réalisée le 2026-07-07 ; citations retranscrites verbatim depuis les pages sources.",
-  "Récolte navigateur/Wayback du 2026-07-08 : photo officielle BBC 2006 récupérée (l'original de la photo aCotonou) ; textes intégraux Tribune de la Capitale (2019) et obsèques Nouvelle Tribune (14-01-2010) sauvés dans docs/archives/.",
-  "Sites morts constatés le 2026-07-08 : lanationbenin.info (NXDOMAIN, article 2019 perdu), latribunedelacapitale.com (NXDOMAIN), hubrural.org (domaine à vendre, interview non archivée).",
-  "Découverte connexe : article 24haubenin.info (2017) sur Agnès Adjaho, ambassadrice au Vatican (épouse).",
-  "Sources primaires des contenus 2010 et 2019 : l'article des obsèques (F. Sossa, La Nouvelle Tribune, 14-01-2010) et le portrait de la Tribune de la Capitale (B. Assouma, 28-02-2019, citation de J. Sinzogan) sont archivés en texte intégral dans docs/archives/, avec leurs URL Wayback Machine dans archives_hommages.",
-  "Identification des portraits (rangs 1, 2 et 7 du catalogue photos, dont la photo BBC du candidat de 2006) : provenance documentée, mais une validation par la famille reste recommandée, la presse de l'époque mélangeant parfois les clichés."
+  "Correction majeure : quatre des cinq ouvrages sont parus aux Éditions du Flamboyant, à Cotonou, et non chez L'Harmattan ; le guide de 1997 est sorti de l'Imprimerie C.N.P.M.S., à Porto-Novo.",
+  "Correction chronologique : ministre de l'Intérieur de 1991 à 1993 (et non jusqu'en 1996), puis ambassadeur en France de 1994 à 1996.",
+  "L'intitulé exact du ministère est « Intérieur, Sécurité et Administration territoriale » ; certaines sources tardives écrivent « Décentralisation ».",
+  "Les décrets signés de 1991 à 1993 restent à inventorier dans la documenthèque en ligne du Secrétariat général du gouvernement du Bénin.",
+  "La fiche Google Books de Bonne gouvernance au Bénin porte par erreur le titre « Kalétas, la mascarade », mais son ISBN (9782909130781) et son contenu correspondent bien à l'ouvrage.",
+  "Collecte documentaire réalisée les 7 et 8 juillet 2026 ; les citations sont retranscrites mot pour mot depuis les pages sources.",
+  "Les archives du web ont permis de retrouver la photographie officielle de la BBC prise en 2006, original de la photo publiée par aCotonou, ainsi que deux textes intégraux : le portrait de La Tribune de la Capitale (Bachirou Assouma, 28 février 2019, avec le témoignage de Julien Sinzogan) et le récit des obsèques paru dans La Nouvelle Tribune (Fortuné Sossa, 14 janvier 2010). Tous deux sont conservés avec les sources du mémorial.",
+  "Trois sites ont disparu du web, constat du 8 juillet 2026 : La Nation Bénin (l'article du dixième anniversaire est perdu), La Tribune de la Capitale et Hub Rural (l'interview sur la décentralisation n'a jamais été archivée).",
+  "Découverte connexe : un article de 24 Heures au Bénin (2017) consacré à son épouse, Agnès Adjaho, ambassadrice du Bénin près le Saint-Siège.",
+  "Trois portraits de la galerie, dont la photographie de la BBC prise lors de la campagne de 2006, ont une provenance documentée ; une validation par la famille reste toutefois recommandée, la presse de l'époque mélangeant parfois les clichés."
  ]
 };
 window.PHOTOS = {

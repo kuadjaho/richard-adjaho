@@ -90,7 +90,14 @@ l'Intérieur (1991-1993), intitulé exact du portefeuille (« Administration ter
 
 ## Pistes ouvertes
 
-- Récupérer les 9 photos « à_recuperer » (Wayback Machine, BnF/WorldCat, archives familiales).
-- Extraire les sources rendues côté client (La Nation, Tribune de la Capitale, Hub Rural).
-- Inventorier les décrets 1991-1993 sur `sgg.gouv.bj`.
+- Portrait de référence (rang 12) : à fournir par la famille.
+- 6 images perdues en ligne (rangs 4, 5, 6, 9, 10, 11) : archives papier de La Nation,
+  numérisation d'un exemplaire de *La faillite du contrôle des finances publiques*,
+  licence Getty Images / AFP pour la campagne de 2006. Détail par entrée dans
+  `data/photos_catalog.json` (champ `note_harvest`).
+- Validation familiale des portraits rangs 1, 2 et 7.
+- Inventorier les décrets 1991-1993 sur la documenthèque du SGG : les fichiers suivent
+  le modèle `https://sgg.gouv.bj/doc/decret-{annee}-{num}/download`.
+- Date de parution de *La faillite du contrôle des finances publiques* : 1992 selon la
+  notice EconBiz (retenue), 1990 selon le portrait de La Tribune de la Capitale (2019).
 - Verser un portrait libre de droits sur Wikimedia Commons (la fiche Wikipédia n'a pas de photo).

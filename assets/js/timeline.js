@@ -55,7 +55,7 @@
     const annee = c.date ? String(c.date).slice(0, 4) : "";
     return `<figure class="mt-4 border-l-2 border-[--or] pl-4">
       <blockquote class="font-serif italic text-[0.95rem] leading-relaxed text-gray-700">« ${esc(c.texte)} »</blockquote>
-      <figcaption class="mt-1 text-xs text-[--encre-2]">— ${esc(c.auteur || c.source)}, <cite>${esc(c.source)}</cite>${annee ? ", " + annee : ""}</figcaption>
+      <figcaption class="mt-1 text-xs text-[--encre-2]">${esc(c.auteur || c.source)}, <cite>${esc(c.source)}</cite>${annee ? ", " + annee : ""}</figcaption>
     </figure>`;
   }
 

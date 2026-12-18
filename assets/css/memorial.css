@@ -70,6 +70,24 @@ html.js .reveal.est-visible { opacity: 1; transform: none; }
   .barre-lecture { transition: none; }
 }
 
+/* ---------- Bandeau du jour anniversaire (18 décembre) ----------
+   Pas de "display" ici : l'attribut [hidden] doit rester maître de la visibilité. */
+.commemoration {
+  background: var(--encre);
+  color: #e8e2d6;
+  border-bottom: 1px solid var(--or);
+  text-align: center;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  padding: 0.65rem 1.25rem;
+  text-wrap: balance;
+}
+.commemoration[hidden] { display: none; }
+.commemoration p { margin: 0; }
+
 /* ---------- Barre de progression de lecture ---------- */
 .barre-lecture {
   position: fixed;
@@ -237,7 +255,7 @@ summary::-webkit-details-marker { display: none; }
 
 /* ---------- Impression ---------- */
 @media print {
-  .barre-lecture, nav, .no-print { display: none !important; }
+  .barre-lecture, nav, .no-print, .commemoration { display: none !important; }
   body { background: #fff; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .photo-carte img { filter: none; }

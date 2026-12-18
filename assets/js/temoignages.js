@@ -42,7 +42,7 @@
       <blockquote class="citation-grande reveal mt-10 max-w-4xl">
         Je n'ai jamais travaillé autant dans ma vie de fonctionnaire. Sa rigueur est
         implacable&nbsp;; sa détermination pour réussir tout ce qu'il entreprend est totale.</blockquote>
-      <p class="reveal mt-3 text-sm text-[--encre-2]">— ${esc(hommage.auteur)},
+      <p class="reveal mt-3 text-sm text-[--encre-2]">${esc(hommage.auteur)},
         <cite>${esc(sourceCourte)}</cite>, ${esc(window.dateFR(hommage.date_publication))}</p>
 
       <div class="mt-12 grid gap-10 lg:grid-cols-2">
@@ -58,7 +58,7 @@
           ${citTerritoire ? `
           <figure class="mt-5 border-l-2 border-[--or] pl-5">
             <blockquote class="font-serif italic leading-relaxed text-gray-700">« ${esc(citTerritoire.texte)} »</blockquote>
-            <figcaption class="mt-2 text-xs text-[--encre-2]">— ${esc(citTerritoire.auteur)}</figcaption>
+            <figcaption class="mt-2 text-xs text-[--encre-2]">${esc(citTerritoire.auteur)}</figcaption>
           </figure>` : ""}
         </article>
 
@@ -72,7 +72,7 @@
           ${citationMinistre ? `
           <figure class="mt-5 border-l-2 border-[--or] pl-5">
             <blockquote class="font-serif italic leading-relaxed text-gray-700">« ${esc(citationMinistre.texte)} »</blockquote>
-            <figcaption class="mt-2 text-xs text-[--encre-2]">— Richard Adjaho, parole rapportée par Constant&nbsp;Agbidinoukoun</figcaption>
+            <figcaption class="mt-2 text-xs text-[--encre-2]">Richard Adjaho, parole rapportée par Constant&nbsp;Agbidinoukoun</figcaption>
           </figure>` : ""}
         </article>
 
@@ -90,11 +90,11 @@
           ${citHeritageAdmin ? `
           <figure class="mt-4 border-l-2 border-[--or] pl-5">
             <blockquote class="font-serif italic leading-relaxed text-gray-700">« ${esc(citHeritageAdmin.texte)} »</blockquote>
-            <figcaption class="mt-2 text-xs text-[--encre-2]">— ${esc(citHeritageAdmin.auteur)}, <cite>${esc((citHeritageAdmin.source || "").split(" (")[0])}</cite></figcaption>
+            <figcaption class="mt-2 text-xs text-[--encre-2]">${esc(citHeritageAdmin.auteur)}, <cite>${esc((citHeritageAdmin.source || "").split(" (")[0])}</cite></figcaption>
           </figure>` : ""}
           <p class="mt-4 text-[0.95rem] leading-relaxed text-gray-700">
-            Époux d'Agnès Avognon Adjaho, nommée en 2019 ambassadrice du Bénin en Italie et
-            près le Saint-Siège, il laisse quatre enfants, et cette phrase de son témoin&nbsp;:
+            Époux d'Agnès Avognon Adjaho, ambassadrice du Bénin en Italie et près le
+            Saint-Siège, il laisse quatre enfants, et cette phrase de son témoin&nbsp;:
             <em>«&nbsp;On ne s'ennuie jamais en compagnie du ministre Richard Adjaho&nbsp;!&nbsp;»</em></p>
         </article>
       </div>`;

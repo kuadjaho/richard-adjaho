@@ -3,20 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Richard Kokou Adjaho (1949–2009) — Un grand commis de l'État</title>
+<title>Richard Kokou Adjaho (1949–2009), un grand commis de l'État</title>
 <meta name="description" content="Mémorial dédié à Richard Kokou Adjaho : ministre de l'Intérieur du Bénin (1991-1993), ambassadeur en France, père de la décentralisation béninoise, écrivain. Chronologie, hommages, bibliographie et archives.">
 
 <!-- Partage social -->
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Richard Kokou Adjaho (1949–2009) — Un grand commis de l'État">
+<meta property="og:site_name" content="Mémorial Richard Kokou Adjaho">
+<meta property="og:title" content="Richard Kokou Adjaho (1949–2009), un grand commis de l'État">
 <meta property="og:description" content="Mémorial dédié à Richard Kokou Adjaho : ministre de l'Intérieur du Bénin, ambassadeur en France, père de la décentralisation béninoise, écrivain.">
 <meta property="og:url" content="https://kuadjaho.github.io/richard-adjaho/">
 <meta property="og:image" content="https://kuadjaho.github.io/richard-adjaho/assets/images/01_1b0bd05c8443.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Portrait de Richard Kokou Adjaho, ancien ministre de l'Intérieur du Bénin, en costume">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Richard Kokou Adjaho (1949–2009) — Un grand commis de l'État">
+<meta name="twitter:title" content="Richard Kokou Adjaho (1949–2009), un grand commis de l'État">
+<meta name="twitter:description" content="Mémorial dédié à Richard Kokou Adjaho : ministre de l'Intérieur du Bénin, ambassadeur en France, père de la décentralisation béninoise, écrivain.">
 <meta name="twitter:image" content="https://kuadjaho.github.io/richard-adjaho/assets/images/01_1b0bd05c8443.jpg">
+<meta name="twitter:image:alt" content="Portrait de Richard Kokou Adjaho, ancien ministre de l'Intérieur du Bénin, en costume">
 <link rel="canonical" href="https://kuadjaho.github.io/richard-adjaho/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 
 <!-- Postérité numérique : fiche structurée schema.org -->
 <script type="application/ld+json">
@@ -48,12 +55,30 @@
 
 <!-- Tailwind compilé localement (seules les classes réellement utilisées) puis palette du mémorial -->
 <link rel="stylesheet" href="assets/css/tailwind.css?v=4">
-<link rel="stylesheet" href="assets/css/memorial.css?v=4">
+<link rel="stylesheet" href="assets/css/memorial.css?v=5">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🕊️</text></svg>">
 </head>
 
 <body class="bg-ivoire text-encre font-sans antialiased">
 <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:rounded-lg focus:bg-foret focus:px-4 focus:py-2 focus:text-white focus:text-sm">Aller au contenu</a>
+
+<!-- Bandeau du jour anniversaire : s'affiche chaque 18 décembre, et seulement ce jour-là.
+     Script synchrone placé juste après l'élément : aucun décalage de mise en page. -->
+<div id="commemoration" class="commemoration" role="note" hidden>
+  <p><span aria-hidden="true">🕊️</span> <span id="commemoration-texte"></span></p>
+</div>
+<script>
+(function () {
+  var d = new Date();
+  if (d.getMonth() !== 11 || d.getDate() !== 18) return;
+  var ans = d.getFullYear() - 2009;
+  document.getElementById("commemoration-texte").textContent =
+    "18 décembre 2009 · 18 décembre " + d.getFullYear() +
+    " : il y a " + ans + " ans, jour pour jour, disparaissait Richard Kokou Adjaho.";
+  document.getElementById("commemoration").hidden = false;
+})();
+</script>
+
 <div class="barre-lecture" role="presentation"></div>
 
 <!-- ===================== NAVIGATION ===================== -->
@@ -110,7 +135,7 @@
   <blockquote class="mx-auto max-w-4xl px-5 pb-16 md:pb-20">
     <p class="citation-grande reveal">Richard Adjaho est mort comme il a vécu, c'est-à-dire discrètement,
       sans crier gare, à l'image du grand commis d'État qu'il fut.</p>
-    <footer class="reveal mt-3 text-sm text-[--encre-2]">— Vincent Foly, <cite>La Nouvelle Tribune</cite>, 2019</footer>
+    <footer class="reveal mt-3 text-sm text-[--encre-2]">Vincent Foly, <cite>La Nouvelle Tribune</cite>, 2019</footer>
   </blockquote>
 </header>
 
@@ -158,8 +183,8 @@
     <header class="chapitre reveal mb-12 max-w-2xl" data-numero="Acte IV">
       <h2 class="font-serif text-3xl font-bold md:text-4xl">La bibliothèque du Flamboyant</h2>
       <p class="mt-3 text-[0.95rem] leading-relaxed text-gray-600">
-        Cinq ouvrages, tous publiés à Cotonou&nbsp;: un legs intellectuel sur le contrôle des
-        finances publiques et la décentralisation.</p>
+        Cinq ouvrages publiés au Bénin, quatre à Cotonou et un à Porto-Novo&nbsp;: un legs
+        intellectuel sur le contrôle des finances publiques et la décentralisation.</p>
     </header>
     <div id="bibliotheque-conteneur" class="grid gap-10 lg:grid-cols-2 lg:gap-x-16"></div>
   </div>
@@ -220,8 +245,8 @@
 <!-- ===================== PIED ===================== -->
 <footer class="border-t border-gray-800 bg-encre pb-10 pt-8 text-center text-xs text-gray-500">
   <p class="font-serif italic text-base text-gray-400">« Il est resté un gentleman de la politique au sens britannique du terme. »</p>
-  <p class="mt-1">— Vincent Foly, La Nouvelle Tribune</p>
-  <p class="mt-6">Mémorial familial · corpus documentaire vérifié · dernière mise à jour&nbsp;: juillet 2026</p>
+  <p class="mt-1">Vincent Foly, La Nouvelle Tribune</p>
+  <p class="mt-6">Mémorial familial · corpus documentaire vérifié · dernière mise à jour&nbsp;: décembre 2026</p>
 </footer>
 
 <!-- ===================== LIGHTBOX ===================== -->
@@ -240,10 +265,10 @@
 </dialog>
 
 <!-- Données (générées par scripts/build_data.py) puis modules -->
-<script src="assets/js/data.js?v=3"></script>
-<script src="assets/js/timeline.js?v=3"></script>
+<script src="assets/js/data.js?v=4"></script>
+<script src="assets/js/timeline.js?v=4"></script>
 <script src="assets/js/gallery.js?v=3"></script>
-<script src="assets/js/temoignages.js?v=3"></script>
-<script src="assets/js/main.js?v=3"></script>
+<script src="assets/js/temoignages.js?v=4"></script>
+<script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
