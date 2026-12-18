@@ -11,7 +11,7 @@
     const h = window.HERITAGE;
     const pages = h.bibliographie.reduce((n, o) => n + (o.pages || 0), 0);
     const tuiles = [
-      { valeur: "40", unite: "ans", label: "de vie publique, de 1968 à 2009" },
+      { valeur: "40", unite: "ans environ", label: "de vie publique, jusqu'en 2009" },
       { valeur: String(h.chronologie_carriere.length), unite: "", label: "périodes d'une vie d'État" },
       { valeur: String(h.bibliographie.length), unite: "", label: "ouvrages publiés au Bénin" },
       { valeur: String(pages), unite: "", label: "pages publiées sur les finances publiques et la décentralisation, dont un ouvrage coécrit" },
