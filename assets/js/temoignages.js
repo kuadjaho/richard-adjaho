@@ -113,14 +113,15 @@
         return `
       <article class="reveal break-inside-avoid mb-6 rounded-xl border border-[--filet] bg-white/70 p-6 shadow-sm"
                style="--reveal-delay: ${(i % 3) * 90}ms">
-        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[--or]">
+        <p class="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[--or-texte]">
           ${esc((a.source || "").split(" (")[0])} · ${esc(window.dateFR(a.date_publication))}</p>
         <h4 class="mt-2 font-serif font-bold leading-snug">${esc(a.titre_article)}</h4>
         ${a.auteur ? `<p class="mt-1 text-xs text-[--encre-2]">par ${esc(a.auteur)}</p>` : ""}
         ${perdu
-          ? `<p class="mt-4 text-sm italic text-gray-500 leading-relaxed">Article perdu en ligne&nbsp;:
-             le journal a quitté le web et aucune archive n'a été retrouvée.
-             Il est référencé ici pour que la trace ne s'efface pas deux fois.</p>`
+          ? `<p class="mt-4 text-sm italic text-gray-600 leading-relaxed">Article introuvable en ligne&nbsp;:
+             l'ancien site du journal a disparu, et aucune copie n'a été retrouvée dans les
+             archives consultées au 8 juillet 2026. Il est référencé ici pour que la trace
+             ne s'efface pas deux fois.</p>`
           : `<blockquote class="mt-4 font-serif italic text-[0.95rem] leading-relaxed text-gray-700">
              ${a.extrait_citation.trimStart().startsWith("«")
                ? esc(a.extrait_citation)

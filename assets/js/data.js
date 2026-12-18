@@ -116,11 +116,18 @@ window.HERITAGE = {
     "Responsabilisation des élus locaux sur la gestion saine des affaires locales",
     "Travail préparatoire du découpage territorial et du choix des chefs-lieux des nouveaux départements (médiation des conflits Dassa/Savè/Savalou, Kétou/Pobè, Adjohoun/Bonou/Dangbo)",
     "Initiation des premiers textes de la décentralisation béninoise",
+    "Intérim du ministre des Affaires étrangères et de la Coopération, Théodore Holo, à compter du 16 décembre 1991",
     "Visite officielle en France en qualité de Ministre de l'Intérieur (documentée par FranceArchives)"
    ],
    "textes_loi_associes": [
     {
-     "reference": "Décrets 1991-1993",
+     "reference": "Décret n° 1991-305 du 31 décembre 1991",
+     "titre": "Charge Richard Adjaho, ministre de l'Intérieur, de la Sécurité et de l'Administration territoriale, de l'intérim de Théodore Holo, ministre des Affaires étrangères et de la Coopération, à compter du lundi 16 décembre 1991",
+     "url_source": "https://sgg.gouv.bj/doc/decret-1991-305/",
+     "statut_verification": "verifie"
+    },
+    {
+     "reference": "Autres décrets 1991-1993",
      "titre": "Corpus des décrets signés ou contresignés, à inventorier à la documenthèque du Secrétariat général du gouvernement",
      "url_source": "https://sgg.gouv.bj/documentheque/decrets/",
      "statut_verification": "a_verifier"
@@ -394,10 +401,10 @@ window.HERITAGE = {
  "notes_methodologiques": [
   "Correction majeure : quatre des cinq ouvrages sont parus aux Éditions du Flamboyant, à Cotonou, et non chez L'Harmattan ; le guide de 1997 est sorti de l'Imprimerie C.N.P.M.S., à Porto-Novo.",
   "Correction chronologique : ministre de l'Intérieur de 1991 à 1993 (et non jusqu'en 1996), puis ambassadeur en France de 1994 à 1996.",
-  "L'intitulé exact du ministère est « Intérieur, Sécurité et Administration territoriale » ; certaines sources tardives écrivent « Décentralisation ».",
-  "Les décrets signés de 1991 à 1993 restent à inventorier dans la documenthèque en ligne du Secrétariat général du gouvernement du Bénin.",
+  "L'intitulé exact du ministère est « Intérieur, Sécurité et Administration territoriale », confirmé par le décret n° 1991-305 du 31 décembre 1991 ; certaines sources tardives écrivent « Décentralisation ».",
+  "Le décret n° 1991-305, consulté le 18 décembre 2026 sur le site du Secrétariat général du gouvernement du Bénin, est la première pièce primaire béninoise du corpus. Il atteste l'intérim des Affaires étrangères mais ne fixe pas à lui seul les dates de début et de fin du mandat ministériel. Les autres décrets signés de 1991 à 1993 restent à inventorier.",
   "La fiche Google Books de Bonne gouvernance au Bénin porte par erreur le titre « Kalétas, la mascarade », mais son ISBN (9782909130781) et son contenu correspondent bien à l'ouvrage.",
-  "Collecte documentaire réalisée les 7 et 8 juillet 2026 ; les citations sont retranscrites mot pour mot depuis les pages sources.",
+  "Collecte documentaire réalisée les 7 et 8 juillet 2026 ; les citations sont retranscrites mot pour mot depuis les pages sources. Seules la ponctuation et la typographie manifestement fautives ont été normalisées, sans changer aucun mot : l'article de Vincent Foly écrit par exemple « c'est –à- dire, discrètement » et « commis d'Etat ». Les coupes sont signalées par […].",
   "Les archives du web ont permis de retrouver la photographie officielle de la BBC prise en 2006, original de la photo publiée par aCotonou, ainsi que deux textes intégraux : le portrait de La Tribune de la Capitale (Bachirou Assouma, 28 février 2019, avec le témoignage de Julien Sinzogan) et le récit des obsèques paru dans La Nouvelle Tribune (Fortuné Sossa, 14 janvier 2010). Tous deux sont conservés avec les sources du mémorial.",
   "Trois sites ont disparu du web, constat du 8 juillet 2026 : La Nation Bénin (l'article du dixième anniversaire est perdu), La Tribune de la Capitale et Hub Rural (l'interview sur la décentralisation n'a jamais été archivée).",
   "Découverte connexe : un article de 24 Heures au Bénin (2017) consacré à son épouse, Agnès Adjaho, alors ambassadrice du Bénin près le Saint-Siège.",

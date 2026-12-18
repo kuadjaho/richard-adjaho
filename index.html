@@ -45,8 +45,17 @@
 }
 </script>
 
-<!-- Pose html.js AVANT le rendu : l'état masqué des .reveal n'existe qu'avec JS actif -->
-<script>document.documentElement.classList.add("js");</script>
+<!-- Pose html.js AVANT le rendu : l'état masqué des .reveal n'existe qu'avec JS actif.
+     Filet de sécurité : si main.js n'a pas démarré une fois le document chargé
+     (fichier bloqué, erreur réseau), on repasse en mode sans JS et tout reste visible. -->
+<script>
+document.documentElement.classList.add("js");
+document.addEventListener("DOMContentLoaded", function () {
+  setTimeout(function () {
+    if (!window.__memorialPret) document.documentElement.classList.remove("js");
+  }, 0);
+});
+</script>
 
 <!-- Typographies d'apparat, auto-hébergées (aucune requête tierce) -->
 <link rel="stylesheet" href="assets/css/fonts.css?v=4">
@@ -54,8 +63,8 @@
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- Tailwind compilé localement (seules les classes réellement utilisées) puis palette du mémorial -->
-<link rel="stylesheet" href="assets/css/tailwind.css?v=4">
-<link rel="stylesheet" href="assets/css/memorial.css?v=5">
+<link rel="stylesheet" href="assets/css/tailwind.css?v=5">
+<link rel="stylesheet" href="assets/css/memorial.css?v=6">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🕊️</text></svg>">
 </head>
 
@@ -84,7 +93,7 @@
 <!-- ===================== NAVIGATION ===================== -->
 <nav class="sticky top-0 z-50 border-b border-[--filet] bg-ivoire/90 backdrop-blur-sm" aria-label="Sections du mémorial">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-    <a href="#haut" class="font-serif font-bold tracking-tight text-sm md:text-base">R.&nbsp;K.&nbsp;Adjaho <span class="text-[--or]">1949–2009</span></a>
+    <a href="#haut" class="font-serif font-bold tracking-tight text-sm md:text-base">R.&nbsp;K.&nbsp;Adjaho <span class="text-[--or-texte]">1949–2009</span></a>
     <div class="hidden md:flex gap-5 text-xs font-medium uppercase tracking-wider text-[--encre-2]">
       <a href="#chronologie" class="hover:text-foret">Chronologie</a>
       <a href="#temoin" class="hover:text-foret">Le témoin</a>
@@ -93,6 +102,18 @@
       <a href="#galerie" class="hover:text-foret">Galerie</a>
       <a href="#donnees" class="hover:text-foret">Données</a>
     </div>
+    <button id="bouton-menu" class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">
+      <span class="bouton-menu-icone" aria-hidden="true"></span>Menu</button>
+  </div>
+  <div id="menu-mobile" class="menu-mobile">
+    <ul>
+      <li><a href="#chronologie">Chronologie</a></li>
+      <li><a href="#temoin">Le témoin</a></li>
+      <li><a href="#hommages">Hommages</a></li>
+      <li><a href="#bibliotheque">Bibliothèque</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#donnees">Données</a></li>
+    </ul>
   </div>
 </nav>
 
@@ -101,7 +122,7 @@
 <header id="haut" class="relative overflow-hidden">
   <div class="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:py-24 lg:grid-cols-[1.15fr_1fr] lg:items-center">
     <div>
-      <p class="reveal text-xs font-semibold uppercase tracking-[0.35em] text-[--or]">Mémorial · République du Bénin</p>
+      <p class="reveal text-xs font-semibold uppercase tracking-[0.35em] text-[--or-texte]">Mémorial · République du Bénin</p>
       <h1 class="reveal mt-4 font-serif text-5xl font-black leading-[1.02] md:text-7xl" style="--reveal-delay: 90ms"
           aria-label="Richard Kokou Adjaho">
         <span aria-hidden="true">Richard<br>Kokou<br>Adjaho</span></h1>
@@ -127,7 +148,7 @@
              alt="Portrait de Richard Kokou Adjaho, ancien ministre de l'Intérieur du Bénin, en costume"
              class="w-full rounded-2xl border border-[--filet] object-cover shadow-lg" fetchpriority="high">
       </picture>
-      <figcaption class="mt-2 text-right text-[0.68rem] text-gray-400">Photo La Nouvelle Tribune, authentifiée</figcaption>
+      <figcaption class="mt-2 text-right text-[0.68rem] text-[--encre-2]">Photo La Nouvelle Tribune</figcaption>
       <div class="absolute -left-3 -top-3 h-16 w-16 rounded-tl-2xl border-l-2 border-t-2 border-[--or]" aria-hidden="true"></div>
     </figure>
   </div>
@@ -196,12 +217,13 @@
     <header class="chapitre reveal mb-4 max-w-2xl" data-numero="Acte V">
       <h2 class="font-serif text-3xl font-bold md:text-4xl">La galerie et ses absences</h2>
       <p class="mt-3 text-[0.95rem] leading-relaxed text-gray-600">
-        Cinq photographies authentifiées, six images aujourd'hui effacées du web,
+        Cinq photographies conservées, six images dont aucune copie n'a été retrouvée,
         et une place d'honneur laissée à la famille. Ici, la perte fait partie du récit.</p>
     </header>
     <p class="reveal mb-10 text-xs text-[--encre-2]">
-      Chaque image conservée est accompagnée de sa source, de son crédit et d'une empreinte
-      numérique qui garantit son authenticité.</p>
+      Chaque photographie est accompagnée des informations disponibles sur sa provenance,
+      son crédit et son contexte. Une empreinte numérique permet de contrôler l'intégrité
+      du fichier archivé&nbsp;; elle est vérifiée à chaque publication du site.</p>
     <div id="galerie-conteneur"></div>
   </div>
 </section>
@@ -215,7 +237,8 @@
       <p class="mt-3 text-[0.95rem] leading-relaxed text-gray-400">
         Ce site est intégralement généré depuis un corpus JSON versionné,
         validé par un schéma <span class="text-gray-200">Pydantic v2</span> (version 2.0).
-        Collecte documentaire de juillet 2026, citations retranscrites mot pour mot.</p>
+        Collecte documentaire de juillet 2026, citations retranscrites mot pour mot,
+        ponctuation normalisée.</p>
     </header>
 
     <div class="reveal mb-6 flex flex-wrap items-center gap-3 no-print">
@@ -243,7 +266,7 @@
 </main>
 
 <!-- ===================== PIED ===================== -->
-<footer class="border-t border-gray-800 bg-encre pb-10 pt-8 text-center text-xs text-gray-500">
+<footer class="border-t border-gray-800 bg-encre pb-10 pt-8 text-center text-xs text-gray-400">
   <p class="font-serif italic text-base text-gray-400">« Il est resté un gentleman de la politique au sens britannique du terme. »</p>
   <p class="mt-1">Vincent Foly, La Nouvelle Tribune</p>
   <p class="mt-6">Mémorial familial · corpus documentaire vérifié · dernière mise à jour&nbsp;: décembre 2026</p>
@@ -257,7 +280,7 @@
       <div>
         <p class="lb-desc text-sm text-gray-200"></p>
         <p class="lb-credit mt-1 text-xs text-gray-400"></p>
-        <p class="lb-sha mt-2 font-mono text-[0.6rem] text-gray-500 break-all"></p>
+        <p class="lb-sha mt-2 font-mono text-[0.6rem] text-gray-400 break-all"></p>
       </div>
       <form method="dialog"><button class="rounded-lg border border-gray-600 px-3 py-1.5 text-xs text-gray-300 hover:border-gray-400" autofocus>Fermer ✕</button></form>
     </div>
@@ -265,10 +288,10 @@
 </dialog>
 
 <!-- Données (générées par scripts/build_data.py) puis modules -->
-<script src="assets/js/data.js?v=5"></script>
-<script src="assets/js/timeline.js?v=4"></script>
-<script src="assets/js/gallery.js?v=3"></script>
-<script src="assets/js/temoignages.js?v=5"></script>
-<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/data.js?v=6"></script>
+<script src="assets/js/timeline.js?v=5"></script>
+<script src="assets/js/gallery.js?v=4"></script>
+<script src="assets/js/temoignages.js?v=6"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>

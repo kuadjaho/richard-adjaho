@@ -1,7 +1,7 @@
 /* memorial.css — styles sur-mesure du mémorial Richard Adjaho.
-   Tailwind (CDN) porte l'utilitaire ; ce fichier porte l'identité :
-   typographie d'apparat, timeline, textures, lightbox, impression.
-   Base lisible même si le CDN Tailwind est indisponible (hors-ligne). */
+   Tailwind (compilé localement) porte l'utilitaire ; ce fichier porte l'identité :
+   typographie d'apparat, timeline, textures, navigation, lightbox, impression.
+   Base lisible même si tailwind.css ne se charge pas. */
 
 :root {
   --ivoire: #faf8f4;
@@ -9,7 +9,8 @@
   --encre: #1a1d23;
   --encre-2: #4b5563;
   --foret: #14532d;
-  --or: #b8860b;
+  --or: #b8860b;        /* ornements, filets, texte sur fond sombre (5,2:1 sur encre) */
+  --or-texte: #805d08;  /* texte doré sur fond clair (5,7:1 ivoire, 5,0:1 sable) */
   --filet: #ddd5c7;
 }
 
@@ -35,7 +36,7 @@ img { max-width: 100%; }
   font-family: "Playfair Display", Georgia, serif;
   font-style: italic;
   font-size: 0.95rem;
-  color: var(--or);
+  color: var(--or-texte);
   letter-spacing: 0.35em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
@@ -87,6 +88,52 @@ html.js .reveal.est-visible { opacity: 1; transform: none; }
 }
 .commemoration[hidden] { display: none; }
 .commemoration p { margin: 0; }
+
+/* ---------- Navigation : menu mobile ----------
+   Avec JS : bouton « Menu » (44 px) qui ouvre un panneau superposé.
+   Sans JS : liens affichés en clair et barre non collante. */
+.bouton-menu, .menu-mobile { display: none; }
+@media (max-width: 767.98px) {
+  html.js .bouton-menu {
+    display: inline-flex; align-items: center; gap: 0.55rem;
+    min-width: 44px; min-height: 44px; padding: 0 0.85rem;
+    border: 1px solid var(--filet); border-radius: 0.6rem;
+    background: rgba(255, 255, 255, 0.6); color: var(--encre);
+    font: 600 0.75rem/1 "Inter", system-ui, sans-serif;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+  }
+  html.js .bouton-menu[aria-expanded="true"] { background: var(--sable); }
+  .menu-mobile { display: block; }
+  html.js .menu-mobile {
+    display: none;
+    position: absolute; top: 100%; left: 0; right: 0;
+    background: var(--ivoire);
+    border-bottom: 1px solid var(--filet);
+    box-shadow: 0 14px 28px rgba(26, 29, 35, 0.1);
+  }
+  html.js .menu-mobile.ouvert { display: block; }
+  html:not(.js) nav.sticky { position: relative; }
+  html:not(.js) .menu-mobile ul { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+}
+.bouton-menu-icone {
+  width: 14px; height: 2px; background: currentColor; border-radius: 1px;
+  box-shadow: 0 -4px 0 currentColor, 0 4px 0 currentColor;
+}
+.menu-mobile ul { list-style: none; margin: 0; padding: 0.25rem 1.25rem 0.75rem; }
+.menu-mobile a {
+  display: flex; align-items: center; min-height: 44px;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--encre-2); text-decoration: none;
+}
+html.js .menu-mobile li + li a { border-top: 1px solid var(--filet); }
+nav a[aria-current] { color: var(--foret); text-decoration: underline; text-decoration-color: var(--or); text-underline-offset: 6px; }
+html.js .menu-mobile a[aria-current] { text-decoration: none; font-weight: 700; }
+
+/* ---------- Section en panne : message plutôt qu'un blanc ---------- */
+.panne-section {
+  border: 1px dashed var(--filet); border-radius: 0.75rem;
+  padding: 1.25rem; font-size: 0.9rem; color: var(--encre-2); background: rgba(255, 255, 255, 0.6);
+}
 
 /* ---------- Barre de progression de lecture ---------- */
 .barre-lecture {
@@ -213,7 +260,7 @@ html.js .reveal.est-visible { opacity: 1; transform: none; }
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #a16207;
+  color: #7c5806;
   border: 1.5px solid #d4b46a;
   border-radius: 3px;
   padding: 0.15rem 0.5rem;

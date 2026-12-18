@@ -75,7 +75,7 @@
       <span class="timeline-puce" aria-hidden="true"></span>
       <div class="${gauche ? "md:col-start-1 md:text-right" : "md:col-start-2"} md:row-start-1">
         <p class="timeline-annee text-2xl md:text-3xl">${esc(periodeEnMots(etape.periode))}</p>
-        <p class="mt-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[--or]">
+        <p class="mt-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[--or-texte]">
           ${esc(LIBELLES_PERIODES[etape.type_periode] || etape.type_periode)}</p>
       </div>
       <article class="${gauche ? "md:col-start-2" : "md:col-start-1 md:text-left"} md:row-start-1 mt-3 md:mt-0

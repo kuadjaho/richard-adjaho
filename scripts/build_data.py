@@ -7,6 +7,7 @@ saisies à la main. Valide le corpus contre le schéma Pydantic avant d'écrire.
 Usage : python3 scripts/build_data.py
 """
 from __future__ import annotations
+import hashlib
 import json
 import sys
 from datetime import date
@@ -25,6 +26,22 @@ def main() -> None:
     # Validation stricte avant embarquement
     RichardAdjahoHeritage.model_validate(heritage)
     print("Schéma Pydantic : VALIDE ✓")
+
+    # Intégrité : chaque photo publiée doit correspondre octet pour octet à
+    # l'empreinte SHA-256 relevée lors de sa collecte. Sinon, pas de publication.
+    erreurs = []
+    for p in photos["photos"]:
+        if not p.get("fichier_local"):
+            continue
+        fichier = ROOT / p["fichier_local"]
+        if not fichier.is_file():
+            erreurs.append(f"rang {p['rang']} : fichier absent ({p['fichier_local']})")
+        elif hashlib.sha256(fichier.read_bytes()).hexdigest() != p.get("sha256"):
+            erreurs.append(f"rang {p['rang']} : empreinte SHA-256 différente ({p['fichier_local']})")
+    if erreurs:
+        sys.exit("Intégrité des photos : ÉCHEC\n  " + "\n  ".join(erreurs))
+    n = sum(1 for p in photos["photos"] if p.get("fichier_local"))
+    print(f"Intégrité des photos : {n} empreintes SHA-256 conformes ✓")
 
     out = (
         "// GÉNÉRÉ PAR scripts/build_data.py — NE PAS ÉDITER À LA MAIN.\n"

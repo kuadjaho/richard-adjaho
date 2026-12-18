@@ -14,7 +14,7 @@
       { valeur: "40", unite: "ans", label: "de vie publique, de 1968 à 2009" },
       { valeur: String(h.chronologie_carriere.length), unite: "", label: "périodes d'une vie d'État" },
       { valeur: String(h.bibliographie.length), unite: "", label: "ouvrages publiés au Bénin" },
-      { valeur: String(pages), unite: "", label: "pages écrites sur les finances publiques et la décentralisation" },
+      { valeur: String(pages), unite: "", label: "pages publiées sur les finances publiques et la décentralisation, dont un ouvrage coécrit" },
       { valeur: "3", unite: "", label: "corps d'inspection, jusqu'à Inspecteur général des Finances" },
       { valeur: "n° 24", unite: "/ 26", label: "sur le bulletin de la présidentielle de 2006" },
     ];
@@ -23,7 +23,7 @@
         (t, i) => `
       <div class="reveal text-center md:text-left" style="--reveal-delay: ${i * 70}ms">
         <p class="text-3xl md:text-4xl font-semibold text-[--foret]" style="font-variant-numeric: proportional-nums">
-          ${esc(t.valeur)}<span class="text-lg text-[--or] ml-1">${esc(t.unite)}</span></p>
+          ${esc(t.valeur)}<span class="text-lg text-[--or-texte] ml-1">${esc(t.unite)}</span></p>
         <p class="mt-1 text-xs text-[--encre-2] leading-snug">${esc(t.label)}</p>
       </div>`
       )
@@ -54,7 +54,7 @@
       <article class="reveal grid grid-cols-[7rem_1fr] gap-5 items-start" style="--reveal-delay: ${(i % 3) * 90}ms">
         <div>${couverture}</div>
         <div>
-          <p class="text-xs font-semibold text-[--or]">${esc(o.annee)}</p>
+          <p class="text-xs font-semibold text-[--or-texte]">${esc(o.annee)}</p>
           <h4 class="mt-1 font-serif font-bold leading-snug">${esc(o.titre)}</h4>
           <p class="mt-1 text-xs text-[--encre-2]">${esc(o.editeur)}${o.lieu ? ", " + esc(o.lieu) : ""} · ${o.pages || "?"} p.${o.isbn ? " · ISBN " + esc(o.isbn) : ""}${o.co_auteur ? " · avec " + esc(o.co_auteur) : ""}</p>
           <p class="mt-3 text-sm leading-relaxed text-gray-600">${esc(o.resume_analytique.split(" NB :")[0])}</p>
@@ -157,16 +157,76 @@
     maj();
   }
 
-  // ---------- Démarrage ----------
+  // ---------- Menu mobile (bouton divulgation) ----------
+  // Sans JS, la liste reste affichée en clair (voir memorial.css).
+  function menuMobile() {
+    const bouton = document.getElementById("bouton-menu");
+    const panneau = document.getElementById("menu-mobile");
+    if (!bouton || !panneau) return;
+    const estOuvert = () => bouton.getAttribute("aria-expanded") === "true";
+    const basculer = (ouvrir) => {
+      bouton.setAttribute("aria-expanded", String(ouvrir));
+      panneau.classList.toggle("ouvert", ouvrir);
+    };
+    bouton.addEventListener("click", () => basculer(!estOuvert()));
+    panneau.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => basculer(false)));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && estOuvert()) { basculer(false); bouton.focus(); }
+    });
+    document.addEventListener("click", (e) => {
+      if (estOuvert() && !panneau.contains(e.target) && !bouton.contains(e.target)) basculer(false);
+    });
+  }
+
+  // ---------- Section active dans la navigation ----------
+  function sectionActive() {
+    if (!("IntersectionObserver" in window)) return;
+    const liens = [...document.querySelectorAll('nav a[href^="#"]:not([href="#haut"])')];
+    const ids = [...new Set(liens.map((a) => a.getAttribute("href").slice(1)))];
+    const sections = ["haut", ...ids].map((id) => document.getElementById(id)).filter(Boolean);
+    const marquer = (id) => liens.forEach((a) =>
+      a.getAttribute("href") === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    const obs = new IntersectionObserver(
+      (entrees) => { for (const e of entrees) if (e.isIntersecting) marquer(e.target.id); },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    sections.forEach((s) => obs.observe(s));
+  }
+
+  // ---------- Démarrage : chaque section est isolée ----------
+  // Une erreur dans une section n'empêche plus l'affichage des autres.
+  function signalerPanne(conteneur) {
+    if (!conteneur) return;
+    conteneur.innerHTML = `<p class="panne-section">Cette section n'a pas pu s'afficher.
+      Son contenu reste consultable dans la section « Données », en bas de page.</p>`;
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
-    rendreChiffres(document.getElementById("chiffres"));
-    window.rendreTimeline(document.getElementById("chronologie-conteneur"));
-    window.rendreTemoin(document.getElementById("temoin-conteneur"));
-    window.rendreHommages(document.getElementById("hommages-conteneur"));
-    rendreBibliotheque(document.getElementById("bibliotheque-conteneur"));
-    window.rendreGalerie(document.getElementById("galerie-conteneur"));
-    rendreDonnees();
-    observerReveals();
-    barreLecture();
+    const $ = (id) => document.getElementById(id);
+    const sections = [
+      ["chiffres", () => rendreChiffres($("chiffres"))],
+      ["chronologie-conteneur", () => window.rendreTimeline($("chronologie-conteneur"))],
+      ["temoin-conteneur", () => window.rendreTemoin($("temoin-conteneur"))],
+      ["hommages-conteneur", () => window.rendreHommages($("hommages-conteneur"))],
+      ["bibliotheque-conteneur", () => rendreBibliotheque($("bibliotheque-conteneur"))],
+      ["galerie-conteneur", () => window.rendreGalerie($("galerie-conteneur"))],
+      ["donnees", () => rendreDonnees()],
+    ];
+
+    try { menuMobile(); } catch (err) { console.error("Menu mobile :", err); }
+    for (const [id, rendre] of sections) {
+      try { rendre(); } catch (err) {
+        console.error(`Section « ${id} » non affichée :`, err);
+        if (id !== "donnees") signalerPanne($(id));
+      }
+    }
+    try { sectionActive(); } catch (err) { console.error("Section active :", err); }
+    try { observerReveals(); } catch (err) {
+      // Sans révélation, on rend tout visible plutôt que de laisser des blancs.
+      console.error("Révélation :", err);
+      document.documentElement.classList.remove("js");
+    }
+    try { barreLecture(); } catch (err) { console.error("Barre de lecture :", err); }
+    window.__memorialPret = true;
   });
 })();

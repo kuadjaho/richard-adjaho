@@ -20,11 +20,11 @@
   // Explications en langue claire pour les images perdues (le détail technique
   // reste dans data/photos_catalog.json, champ note_harvest).
   const RAISONS = {
-    4: "L'article commémoratif de 2019 a disparu avec l'ancien site du journal, et aucune archive n'en conserve de copie. Les archives papier de La Nation restent la piste la plus sûre.",
-    5: "Le journal qui publiait ce portrait a disparu du web. Son texte intégral a pu être sauvé, mais la photographie n'y figurait pas.",
-    6: "Le site qui accueillait cette interview n'existe plus, et aucune archive n'en a gardé trace.",
-    9: "Aucune reproduction de cette couverture n'existe en ligne. La numérisation d'un exemplaire du livre permettrait de la restituer.",
-    10: "Le récit des obsèques a été retrouvé dans les archives du web, mais sa photographie n'y a jamais été enregistrée.",
+    4: "L'article commémoratif de 2019 n'est plus en ligne depuis la disparition de l'ancien site du journal, et aucune copie n'a été retrouvée dans les archives consultées au 8 juillet 2026. Les archives papier de La Nation restent la piste la plus sûre.",
+    5: "Le site du journal qui publiait ce portrait n'est plus en ligne. Son texte intégral a pu être retrouvé, mais la copie archivée ne contient pas la photographie.",
+    6: "Le site qui accueillait cette interview n'est plus en ligne, et aucune copie n'a été retrouvée dans les archives consultées au 8 juillet 2026.",
+    9: "Aucune reproduction de cette couverture n'a été trouvée en ligne. La numérisation d'un exemplaire du livre permettrait de la restituer.",
+    10: "Le récit des obsèques a été retrouvé dans les archives du web, mais la copie archivée ne contient pas sa photographie.",
     11: "Des clichés de la campagne de 2006 existent dans les fonds des agences de presse. Leur licence reste à acquérir.",
   };
   const CREDITS_COURTS = {
@@ -48,7 +48,7 @@
         <p class="text-sm leading-snug">${esc(p.description_alt)}</p>
         <p class="mt-2 text-xs text-[--encre-2]">${esc(p.credit)}</p>
         <p class="mt-2 text-[0.68rem] font-medium text-[--foret]" title="Empreinte SHA-256 : ${esc(p.sha256)}">
-          ✓ Photographie authentifiée</p>
+          ✓ Intégrité du fichier vérifiée</p>
       </figcaption>
     </figure>`;
   }
@@ -62,7 +62,7 @@
       </div>
       <figcaption class="mt-4">
         <p class="text-xs leading-relaxed text-[--encre-2]">${esc(RAISONS[p.rang] || "Image encore à retrouver.")}</p>
-        <p class="mt-2 text-[0.68rem] uppercase tracking-wider text-gray-400">${esc(CREDITS_COURTS[p.rang] || p.credit)}</p>
+        <p class="mt-2 text-[0.68rem] uppercase tracking-wider text-[--encre-2]">${esc(CREDITS_COURTS[p.rang] || p.credit)}</p>
       </figcaption>
     </figure>`;
   }
@@ -76,7 +76,7 @@
         Le portrait de référence du mémorial, choisi par les siens. Un exemplaire libre de droits
         pourra aussi être versé sur Wikimedia Commons&nbsp;: la page Wikipédia consacrée à
         Richard Adjaho n'a aujourd'hui aucune photographie.</p>
-      <p class="mt-5 text-[0.68rem] uppercase tracking-[0.25em] text-[--or]">Réservé aux archives de la famille Adjaho</p>
+      <p class="mt-5 text-[0.68rem] uppercase tracking-[0.25em] text-[--or-texte]">Réservé aux archives de la famille Adjaho</p>
     </figure>`;
   }
 
