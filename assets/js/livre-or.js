@@ -19,7 +19,9 @@
   // Sans JavaScript, ils mènent simplement à la section.
   document.querySelectorAll("a[data-lo-ecrire]").forEach((a) => a.setAttribute("href", "#lo-ecrire"));
 
-  const ADRESSE = location.origin + location.pathname + "#livre-or";
+  // On partage toujours l'adresse officielle du site, même depuis une version d'essai.
+  const officielle = document.querySelector('link[rel="canonical"]')?.href;
+  const ADRESSE = (officielle || location.origin + location.pathname) + "#livre-or";
   const INVITATION = "Livre d'or en mémoire de Richard Kokou Adjaho (1949–2009). Vous pouvez y laisser un mot : " + ADRESSE;
 
   // Crée un élément. Le texte passe toujours par textContent : rien de ce qu'écrit un visiteur n'est interprété.
