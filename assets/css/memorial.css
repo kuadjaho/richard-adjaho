@@ -409,3 +409,10 @@ summary::-webkit-details-marker { display: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .photo-carte img { filter: none; }
 }
+
+/* Fonctions, en haut de page : liste à losanges dorés */
+.parcours{list-style:none;margin-left:0;padding:0;max-width:32rem;display:grid;gap:.55rem}
+.parcours li{position:relative;padding-left:1.35rem;font-family:"Playfair Display",Georgia,serif;font-size:1.02rem;line-height:1.45;color:var(--encre)}
+.parcours li::before{content:"";position:absolute;left:.15rem;top:.62em;width:7px;height:7px;background:var(--or);transform:rotate(45deg)}
+.parcours .annees{color:var(--encre-2);font-variant-numeric:lining-nums}
+@media (max-width:759px){.parcours li{font-size:.98rem}}
