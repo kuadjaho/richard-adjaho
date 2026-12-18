@@ -1,4 +1,28 @@
 {
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.richardadjaho.com"
+        }
+      ],
+      "destination": "https://richardadjaho.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "richard-adjaho.vercel.app"
+        }
+      ],
+      "destination": "https://richardadjaho.com/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/admin",
