@@ -13,9 +13,6 @@ scraper/photos/
 # OS
 .DS_Store
 
-# Outillage local
-.claude/
-
 # Node
 node_modules/
 .vercel

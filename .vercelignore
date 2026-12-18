@@ -1,4 +1,4 @@
-.claude
+.*
 docs
 scraper
 scripts
@@ -9,4 +9,3 @@ tests
 README.md
 tailwind.config.cjs
 assets/css/tailwind-input.css
-.env*
