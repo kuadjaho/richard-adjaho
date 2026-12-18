@@ -1,4 +1,4 @@
-// gallery.js — Galerie photo (VII) : photos réelles avec certificat SHA-256,
+// gallery.js : galerie photo (VII) avec les photos conservées,
 // cartes « trace d'archive » pour les images perdues en ligne,
 // et emplacement réservé aux archives familiales (rang 12).
 (function () {
@@ -8,7 +8,7 @@
     String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
   // Dérivé WebP (léger) servi en priorité ; l'original reste le repli et
-  // conserve son empreinte SHA-256 d'authenticité.
+  // sert de fichier de référence.
   const webp = (p) => p.replace(/\.(jpe?g|gif|png)$/i, ".webp");
   window.pictureHTML = function (chemin, alt, classeImg, attrs) {
     return `<picture>
@@ -47,8 +47,6 @@
       <figcaption class="p-4">
         <p class="text-sm leading-snug">${esc(p.description_alt)}</p>
         <p class="mt-2 text-xs text-[--encre-2]">${esc(p.credit)}</p>
-        <p class="mt-2 text-[0.68rem] font-medium text-[--foret]" title="Empreinte SHA-256 : ${esc(p.sha256)}">
-          ✓ Intégrité du fichier vérifiée</p>
       </figcaption>
     </figure>`;
   }
@@ -87,7 +85,6 @@
     dlg.querySelector("img").alt = p.description_alt;
     dlg.querySelector(".lb-desc").textContent = p.description_alt;
     dlg.querySelector(".lb-credit").textContent = p.credit;
-    dlg.querySelector(".lb-sha").textContent = "Empreinte SHA-256 : " + p.sha256;
     dlg.showModal();
   }
 

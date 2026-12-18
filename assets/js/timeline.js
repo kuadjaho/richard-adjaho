@@ -39,16 +39,12 @@
   }
 
   function badgeLoi(t) {
-    const ok = t.statut_verification === "verifie";
-    const badge = ok
-      ? '<span class="badge-verifie" title="Source vérifiée">✓ vérifié</span>'
-      : '<span class="badge-averifier" title="À vérifier">⚠ à vérifier</span>';
     const titre = `${esc(t.reference)} · ${esc(t.titre)}`;
     const lien = t.url_source
       ? `<a href="${esc(t.url_source)}" target="_blank" rel="noopener" class="underline decoration-dotted underline-offset-2 hover:text-[--foret]">${titre}</a>`
       : titre;
     return `<li class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-[--encre-2]">
-      <span aria-hidden="true">📜</span>${lien} ${badge}</li>`;
+      <span aria-hidden="true">📜</span>${lien}</li>`;
   }
 
   function citation(c) {
