@@ -288,9 +288,123 @@ dialog.lightbox img { max-height: 72vh; width: auto; max-width: 100%; margin: 0 
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 
+/* ---------- Livre d'or ----------
+   Le livre que l'on feuillette a sa propre feuille de style (livre-or/livre-or.css).
+   Ici : ses couleurs et ses polices, reprises du site, la taille de ses pages,
+   et ce qui l'entoure (appel du haut de page, lecture à la suite, invitation à partager). */
+.livre-or {
+  --lo-fond: #f3efe7;            /* le sable de la section, en teinte pleine */
+  --lo-papier: #fffdf9;
+  --lo-bord-page: #e3dccd;
+  --lo-encre: var(--encre);
+  --lo-gris: var(--encre-2);
+  --lo-accent: var(--or-texte);
+  --lo-trait: var(--or);
+  --lo-filet: var(--filet);
+  --lo-bouton: var(--foret);
+  --lo-bouton-texte: #fff;
+  --lo-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --lo-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --lo-largeur: 100%;
+  margin-top: 1.25rem;
+}
+/* Le titre et l'introduction sont déjà dans l'en-tête de la section. */
+.livre-or .lo-intro h2 { display: none; }
+.livre-or .lo-ecr-haut { margin: 0; font-size: 0.95rem; }
+.livre-or .lo-ecr-haut a { color: var(--foret); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; padding: 0; }
+.livre-or .messages { margin-top: 1.5rem; }
+.livre-or .messages > h3 { font-size: 0.9rem; }
+.livre-or .l-form, .livre-or .livre { scroll-margin-top: 5.5rem; }
+.livre-or :focus-visible { outline-color: var(--foret); }
+
+/* Boutons et champs, comme ailleurs sur le site */
+.livre-or .btn { border-radius: 0.6rem; font: 600 0.92rem/1.2 var(--lo-sans); }
+.livre-or .btn.plein:hover { filter: none; background: #0f3f22; }
+.livre-or .btn.trait { background: rgba(255, 255, 255, 0.6); }
+.livre-or .btn.trait:hover { background: #fff; }
+.livre-or label { font-size: 0.9rem; font-weight: 600; }
+.livre-or input, .livre-or textarea {
+  background: #fff; border-color: #8b8578; border-radius: 0.4rem;
+  font: 400 17px/1.5 var(--lo-sans);
+}
+.livre-or textarea { font: 500 17px/1.7 var(--lo-serif); min-height: 190px; }
+.livre-or input:focus, .livre-or textarea:focus { outline-color: var(--foret); border-color: var(--foret); }
+.livre-or .l-form h3 { font-size: 1.6rem; font-weight: 700; }
+.livre-or .l-form .l-form-info { font: 400 0.95rem/1.6 var(--lo-sans); }
+.livre-or .lo-statut { font-weight: 500; color: var(--foret); }
+.livre-or .mes .un p { font-size: 1rem; }
+
+/* Les pages : la police du site, plus compacte que celle d'origine, et des pages plus hautes
+   quand l'écran le permet. Davantage de texte par page, donc moins de messages coupés. */
+.livre-or .p-titre .lo { font-weight: 700; }
+.livre-or .p-titre .em { font-size: 1.05rem; }
+.livre-or .p-titre .nm { letter-spacing: 0.02em; }
+.livre-or .p-titre .an { color: var(--or-texte); font-size: 1.05rem; }
+.livre-or .p-titre .nb { font-size: 0.85rem; }
+.livre-or .p-texte { font: 500 17px/1.72 var(--lo-serif); }
+.livre-or .p-sig { font-size: 1.2rem; margin-top: 22px; }
+.livre-or .p-sig::before { margin-bottom: 16px; }
+.livre-or .p-lien, .livre-or .p-date { font-size: 0.85rem; }
+.livre-or .p-tourne { font-size: 0.95rem; }
+.livre-or .p-vide p, .livre-or .l-ecrire p { font-size: 1.15rem; }
+.livre-or .ap-page .p-vide-ap { font-size: 1.05rem; }
+.livre-or .l-pos { font-size: 0.9rem; }
+.livre-or .l-fin { font-size: 0.92rem; color: var(--foret); }
+@media (min-width: 760px) and (min-height: 541px) {
+  .livre-or .l-page { height: max(clamp(480px, 46vw, 580px), min(68vw, 100svh - 230px, 660px)); }
+}
+@media (max-width: 759px) {
+  .livre-or .l-page { height: max(520px, min(100svh - 230px, 620px)); }
+  .livre-or .p-texte { font-size: 16px; line-height: 1.7; }
+}
+@media (max-height: 540px) and (min-width: 760px) {
+  .livre-or .p-texte { font-size: 16px; }
+  .livre-or .p-sig { font-size: 1.05rem; margin-top: 14px; }
+}
+
+/* Appel du haut de page */
+.lo-appel {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.15rem;
+  border: 1px solid var(--foret); border-radius: 0.6rem;
+  color: var(--foret); font: 600 0.85rem/1 "Inter", system-ui, sans-serif; text-decoration: none;
+  background: rgba(255, 255, 255, 0.6);
+}
+.lo-appel:hover { background: var(--foret); color: #fff; }
+
+/* Lire tous les messages à la suite : une liste repliée sous le livre, sans coupure */
+.lo-suite { margin-top: 0.75rem; text-align: center; }
+.lo-suite[hidden], .lo-suite-liste[hidden] { display: none; }
+.lo-suite-btn {
+  min-height: 44px; padding: 0 0.25rem; border: 0; background: none; cursor: pointer;
+  font: 500 0.92rem/1.3 "Inter", system-ui, sans-serif; color: var(--foret);
+  text-decoration: underline; text-underline-offset: 0.2em;
+}
+.lo-suite-liste {
+  max-width: 44rem; margin: 1rem auto 0; padding: 0.5rem clamp(1.1rem, 4vw, 2.25rem) 1rem;
+  background: #fff; border: 1px solid var(--filet); border-top: 3px double var(--or); text-align: left;
+}
+.lo-suite-note { margin: 1rem 0; font: 400 0.85rem/1.5 "Inter", system-ui, sans-serif; color: var(--encre-2); }
+.lo-suite-msg { padding: 1.6rem 0; border-top: 1px solid var(--filet); }
+.lo-suite-texte { margin: 0; font: 500 1.06rem/1.8 "Playfair Display", Georgia, serif; color: var(--encre); white-space: pre-line; overflow-wrap: anywhere; }
+.lo-suite-sig { margin: 1.1rem 0 0; font: italic 500 1.12rem/1.3 "Playfair Display", Georgia, serif; color: var(--or-texte); overflow-wrap: anywhere; }
+.lo-suite-meta { margin: 0.25rem 0 0; font: 400 0.82rem/1.45 "Inter", system-ui, sans-serif; color: var(--encre-2); overflow-wrap: anywhere; }
+
+/* Invitation à partager */
+.lo-partage { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--filet); text-align: center; }
+.lo-partage:empty { display: none; }
+.lo-partage-titre { margin: 0; font-size: 0.95rem; color: var(--encre-2); }
+.lo-partage-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 0.9rem; }
+.lo-btn-2 {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 1rem; border: 1px solid #b9ae9b; border-radius: 0.6rem; cursor: pointer;
+  background: #fff; color: var(--encre); font: 600 0.82rem/1.2 "Inter", system-ui, sans-serif; text-decoration: none;
+}
+.lo-btn-2:hover { border-color: var(--foret); color: var(--foret); }
+.lo-btn-2:focus-visible, .lo-suite-btn:focus-visible, .lo-appel:focus-visible { outline: 2px solid var(--foret); outline-offset: 3px; }
+
 /* ---------- Impression ---------- */
 @media print {
-  .barre-lecture, nav, .no-print, .commemoration { display: none !important; }
+  .barre-lecture, nav, .no-print, .commemoration, .livre-or .l-nav, .livre-or .l-fin, .livre-or .l-ecrire, .livre-or .l-form, .livre-or .lo-ecr-haut, .lo-suite-btn, #lo-partage { display: none !important; }
   body { background: #fff; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .photo-carte img { filter: none; }

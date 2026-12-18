@@ -15,3 +15,8 @@ scraper/photos/
 
 # Outillage local
 .claude/
+
+# Node
+node_modules/
+.vercel
+.env*

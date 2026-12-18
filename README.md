@@ -53,7 +53,7 @@ Ou étape par étape :
 ```bash
 python3 scripts/build_data.py   # valide le corpus, vérifie les SHA-256 des photos, puis réécrit assets/js/data.js
 # WebP : voir scripts/build.sh (Pillow)
-npx tailwindcss@3 -c tailwind.config.js -i assets/css/tailwind-input.css -o assets/css/tailwind.css --minify
+npx tailwindcss@3 -c tailwind.config.cjs -i assets/css/tailwind-input.css -o assets/css/tailwind.css --minify
 ```
 
 > Après un changement de CSS ou de JS, incrémenter le `?v=` des balises `<link>` /

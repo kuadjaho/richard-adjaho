@@ -1,0 +1,12 @@
+.claude
+docs
+scraper
+scripts
+schema
+data
+outils
+tests
+README.md
+tailwind.config.cjs
+assets/css/tailwind-input.css
+.env*

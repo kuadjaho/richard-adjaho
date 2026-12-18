@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Livre d’or, modération</title>
+<style>
+:root{color-scheme:light;--papier:#fff;--encre:#111;--gris:#575550;--filet:#dedbd4;--trait:#b8913a;
+ --serif:"Cormorant Garamond",Garamond,Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--marge:clamp(20px,4.5vw,56px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papier);color:var(--encre);font:500 19px/1.55 var(--serif);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2px solid var(--encre);outline-offset:3px}
+[hidden]{display:none!important}
+nav{border-bottom:1px solid #ece8de}
+nav div{max-width:860px;margin:0 auto;padding:0 var(--marge);display:flex;align-items:center;min-height:54px;gap:16px}
+nav .nom{font:500 20px/1 var(--serif);text-decoration:none;color:inherit;margin-right:auto}
+nav a.site{font:500 16px/1 var(--sans);color:var(--gris);text-decoration:none;padding:12px 0}
+main{max-width:860px;margin:0 auto;padding:clamp(36px,6vw,64px) var(--marge) 80px}
+.tete{position:relative;padding-top:26px}
+.tete::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:linear-gradient(to right,var(--trait),rgba(184,145,58,.15))}
+.tete::after{content:"";position:absolute;left:0;top:0;width:11px;height:11px;background:var(--trait);transform:rotate(45deg);box-shadow:0 0 0 4px #fff}
+h1{margin:0;font:400 clamp(34px,5vw,46px)/1.05 var(--serif)}
+.sous{margin:10px 0 0;font:400 16px/1.45 var(--sans);color:var(--gris)}
+#lg{margin-top:32px;display:grid;gap:14px;max-width:380px}
+label{display:grid;gap:7px;font:500 16px/1.3 var(--sans)}
+input{font:500 19px/1.5 var(--serif);color:var(--encre);background:var(--papier);border:1px solid #807b70;border-radius:0;padding:10px 13px;width:100%}
+input:focus{outline:2px solid var(--encre);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:0;font:500 16px/1.2 var(--sans);border:1px solid var(--encre);background:transparent;color:var(--encre);cursor:pointer}
+.btn:hover{background:#f6f3ea}
+.btn.plein{background:var(--encre);color:#fff}
+.btn.plein:hover{background:#2c2a25}
+.btn.discret{border-color:transparent;color:var(--gris);text-decoration:underline;text-underline-offset:.2em;padding:0 6px}
+.btn.discret:hover{background:transparent;color:#8a1c1c}
+#lg .btn{justify-self:start;min-height:48px;padding:0 26px;font-size:17px}
+.msg{margin:14px 0 0;font:400 16px/1.45 var(--sans);color:#8a1c1c}
+.msg:empty{display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 26px;margin:36px 0 0;border-bottom:1px solid var(--filet)}
+.tabs button{position:relative;font:500 16px/1.2 var(--sans);color:var(--gris);background:none;border:0;padding:12px 0 14px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{color:var(--encre)}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--trait)}
+.tabs .c{font-variant-numeric:lining-nums tabular-nums;color:var(--trait);margin-left:4px}
+.e{padding:24px 0;border-bottom:1px solid var(--filet)}
+.e p{margin:0 0 10px;font:italic 500 20px/1.5 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.e small{display:block;font:400 15px/1.4 var(--sans);color:var(--gris);overflow-wrap:anywhere}
+.e .auteur{color:var(--encre);font-weight:500}
+.e .n{margin-top:6px}
+.e .n em{font-style:normal;color:#6b5320}
+.a{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.a .btn.discret{margin-left:auto}
+.vide{margin:28px 0 0;font:italic 500 20px/1.5 var(--serif);color:var(--gris)}
+@media(max-width:520px){.a .btn:not(.discret){flex:1 1 auto}.a .btn.discret{margin-left:0}.tabs{gap:0 20px}}
+</style>
+</head>
+<body>
+<nav><div><a class="nom" href="/">Retour au site</a></div></nav>
+<main>
+<header class="tete"><h1>Livre d’or</h1><p class="sous">Espace de modération : publier, retirer ou supprimer les messages.</p></header>
+<form id="lg"><label>Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label><button class="btn plein" type="submit">Entrer</button></form>
+<p class="msg" id="st" role="status"></p>
+<div id="app" hidden><div class="tabs" id="tabs"></div><div id="list"></div></div>
+</main>
+<script>
+/* Adresse de l'API d'administration : modifiable avec <body data-api="/api/mon-admin"> */
+const API=document.body.dataset.api||'/api/livre-or-admin';
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let pw='',rows=[],tab='verif';
+const LB={verif:'À vérifier',bientot:'Publication prévue',publies:'Publiés',rejetes:'Rejetés'};
+const cat=r=>r.status==='rejected'?'rejetes':r.visible?'publies':r.publieA?'bientot':'verif';
+const heure=t=>new Date(t).toLocaleString('fr-FR',{weekday:'long',hour:'2-digit',minute:'2-digit'});
+async function api(method,data){
+ const r=await fetch(API,{method,headers:{'content-type':'application/json','x-admin-password':pw},body:data?JSON.stringify(data):undefined});
+ if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Erreur');return r.json();
+}
+function draw(){
+ $('tabs').innerHTML=Object.keys(LB).map(k=>`<button type="button" data-t="${k}" aria-pressed="${k===tab}">${LB[k]}<span class="c">${rows.filter(r=>cat(r)===k).length}</span></button>`).join('');
+ const L=rows.filter(r=>cat(r)===tab);
+ const btn=(a,t,c)=>r=>`<button type="button" class="btn${c?' plein':''}" data-a="${a}" data-i="${esc(r.id)}" data-v="${esc(r.modifie||r.date)}">${t}</button>`;
+ const B={verif:[btn('approve','Publier',1),btn('reject','Rejeter')],bientot:[btn('approve','Publier maintenant',1),btn('reject','Ne pas publier')],publies:[btn('reject','Retirer du livre')],rejetes:[btn('approve','Publier',1)]};
+ const note=r=>cat(r)==='bientot'?`<em>Paraîtra automatiquement ${esc(heure(r.publieA))}.</em>`:cat(r)==='verif'&&r.auto===false?'<em>Retenu pour vérification : lien ou adresse e-mail détecté.</em>':cat(r)==='publies'&&r.status==='pending'?'<em>Publié automatiquement.</em>':'';
+ $('list').innerHTML=L.length?L.map(r=>`<div class="e"><p>${esc(r.message)}</p><small><span class="auteur">${esc(r.nom)}</span>${r.lien?', '+esc(r.lien):''}, ${new Date(r.date).toLocaleString('fr-FR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})}${r.modifie?', modifié par son auteur':''}</small>${note(r)?`<small class="n">${note(r)}</small>`:''}<div class="a">
+ ${B[tab].map(f=>f(r)).join('')}
+ <button type="button" class="btn discret" data-a="delete" data-i="${esc(r.id)}">Supprimer</button></div></div>`).join(''):'<p class="vide">Aucun message dans cette rubrique.</p>';
+}
+async function load(){const j=await api('GET');rows=Array.isArray(j)?j:j.messages||[];draw()}
+$('lg').addEventListener('submit',async e=>{e.preventDefault();pw=$('pw').value;$('st').textContent='';
+ try{await load();$('lg').hidden=true;$('app').hidden=false}catch(x){$('st').textContent=x.message}});
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){tab=t;draw()}});
+$('list').addEventListener('click',async e=>{const{a,i}=e.target.dataset;if(!a)return;
+ if(a==='delete'&&!confirm('Supprimer définitivement ce message ?'))return;
+ $('st').textContent='';try{await api('POST',{id:i,action:a,v:e.target.dataset.v})}catch(x){$('st').textContent=x.message}try{await load()}catch(x){}});
+</script>
+</body></html>

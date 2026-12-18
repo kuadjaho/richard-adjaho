@@ -63,8 +63,9 @@ document.addEventListener("DOMContentLoaded", function () {
 <link rel="preload" href="assets/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <!-- Tailwind compilé localement (seules les classes réellement utilisées) puis palette du mémorial -->
-<link rel="stylesheet" href="assets/css/tailwind.css?v=6">
-<link rel="stylesheet" href="assets/css/memorial.css?v=7">
+<link rel="stylesheet" href="assets/css/tailwind.css?v=9">
+<link rel="stylesheet" href="livre-or/livre-or.css?v=1">
+<link rel="stylesheet" href="assets/css/memorial.css?v=12">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🕊️</text></svg>">
 </head>
 
@@ -94,12 +95,13 @@ document.addEventListener("DOMContentLoaded", function () {
 <nav class="sticky top-0 z-50 border-b border-[--filet] bg-ivoire/90 backdrop-blur-sm" aria-label="Sections du mémorial">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
     <a href="#haut" class="font-serif font-bold tracking-tight text-sm md:text-base">R.&nbsp;K.&nbsp;Adjaho <span class="text-[--or-texte]">1949–2009</span></a>
-    <div class="hidden md:flex gap-5 text-xs font-medium uppercase tracking-wider text-[--encre-2]">
+    <div class="hidden md:flex gap-3 lg:gap-5 whitespace-nowrap text-xs font-medium uppercase tracking-wider text-[--encre-2]">
       <a href="#chronologie" class="hover:text-foret">Chronologie</a>
       <a href="#temoin" class="hover:text-foret">Le témoin</a>
       <a href="#hommages" class="hover:text-foret">Hommages</a>
       <a href="#bibliotheque" class="hover:text-foret">L'œuvre écrite</a>
       <a href="#galerie" class="hover:text-foret">Galerie</a>
+      <a href="#livre-or" class="hover:text-foret">Livre d'or</a>
     </div>
     <button id="bouton-menu" class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile">
       <span class="bouton-menu-icone" aria-hidden="true"></span>Menu</button>
@@ -111,6 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <li><a href="#hommages">Hommages</a></li>
       <li><a href="#bibliotheque">L'œuvre écrite</a></li>
       <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#livre-or">Livre d'or</a></li>
     </ul>
   </div>
 </nav>
@@ -138,6 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
         <li class="rounded-full border border-[--filet] bg-white/60 px-3 py-1 text-xs">Écrivain</li>
         <li class="rounded-full border border-[--filet] bg-white/60 px-3 py-1 text-xs">Enseignant</li>
       </ul>
+      <p class="reveal mt-8" style="--reveal-delay: 420ms"><a href="#livre-or" class="lo-appel" data-lo-ecrire>Signer le livre d'or</a></p>
     </div>
     <figure class="reveal relative" style="--reveal-delay: 200ms">
       <picture>
@@ -226,6 +230,20 @@ document.addEventListener("DOMContentLoaded", function () {
   </div>
 </section>
 
+<!-- ===================== VIII. LIVRE D'OR ===================== -->
+<section id="livre-or" class="scroll-mt-20 bg-sable/60 filet-double">
+  <div class="mx-auto max-w-6xl px-5 py-20">
+    <header class="chapitre reveal" data-numero="Épilogue">
+      <h2 class="font-serif text-3xl font-bold md:text-4xl">Livre d'or</h2>
+      <p class="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-gray-600">
+        Un souvenir, une prière, un mot pour la famille.</p>
+    </header>
+    <div id="livre-or-livre"></div>
+    <noscript><p class="panne-section">Le livre d'or a besoin de JavaScript pour s'afficher.</p></noscript>
+    <div id="lo-partage" class="lo-partage"></div>
+  </div>
+</section>
+
 </main>
 
 <!-- ===================== PIED ===================== -->
@@ -255,6 +273,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <script src="assets/js/timeline.js?v=5"></script>
 <script src="assets/js/gallery.js?v=4"></script>
 <script src="assets/js/temoignages.js?v=6"></script>
-<script src="assets/js/main.js?v=7"></script>
+<script src="assets/js/main.js?v=9"></script>
+<script src="assets/js/livre-or.js?v=7"></script>
+<script src="livre-or/livre-or.js?v=2"></script>
 </body>
 </html>
