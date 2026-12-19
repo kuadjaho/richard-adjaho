@@ -116,6 +116,50 @@
     new MutationObserver(() => { if (!liste.hidden && !bloc.hidden) ouvrir(); }).observe(pages, { childList: true });
   }
 
+  // ---------- Comment tourner les pages ----------
+  // Une phrase au-dessus du livre, et le coin de la page qui se soulève une fois quand le livre
+  // arrive à l'écran. La phrase s'efface dès que le visiteur a tourné une page.
+  function modeEmploi() {
+    const pages = document.getElementById("lo-l");
+    if (!pages) return;
+    const tactile = matchMedia("(pointer: coarse)").matches;
+    const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const aide = el("p", { class: "lo-aide", hidden: true, texte: tactile
+      ? "Tournez les pages du doigt, comme dans un livre."
+      : "Cliquez sur le bord d'une page pour la tourner." });
+    pages.before(aide);
+
+    let compris = false, montre = false, guet = null;
+    const soulever = (vue) => {
+      montre = true;
+      vue.classList.add("lo-geste", "coin-d");
+      setTimeout(() => vue.classList.remove("coin-d"), 1500);
+      setTimeout(() => vue.classList.remove("lo-geste"), 2300);
+    };
+    const suivre = () => {
+      const suivante = document.getElementById("lo-suiv"), position = document.getElementById("lo-pos");
+      const page = Number((position?.textContent.match(/\d+/) || [])[0] || 1);
+      if (page > 1) compris = true;
+      // Rien à expliquer tant que le livre n'a qu'une page à montrer.
+      if (aide.hidden && !compris && suivante && !suivante.disabled) aide.hidden = false;
+      aide.classList.toggle("lo-aide-lue", compris);
+      const vue = pages.querySelector(".l-vue");
+      guet?.disconnect();
+      if (!vue || aide.hidden || compris || montre || calme) return;
+      guet = new IntersectionObserver((e) => {
+        if (!e.some((x) => x.isIntersecting)) return;
+        guet.disconnect();
+        setTimeout(() => { if (!compris && !montre && vue.isConnected) soulever(vue); }, 600);
+      }, { threshold: 0.6 });
+      guet.observe(vue);
+    };
+    // La position (« Page 2 sur 9 ») change à chaque page tournée, et le livre se redessine quand un message paraît.
+    new MutationObserver((m) => {
+      if (m.some((x) => x.target === pages || x.target.id === "lo-pos" || x.target.parentNode?.id === "lo-pos")) suivre();
+    }).observe(pages, { childList: true, characterData: true, subtree: true });
+    suivre();
+  }
+
   // Après le chargement du livre (ce fichier passe avant lui).
   document.addEventListener("DOMContentLoaded", () => {
     const livre = document.getElementById("livre-or-livre");
@@ -125,6 +169,7 @@
       return;
     }
     try { partage(); } catch (err) { console.error("Livre d'or, partage :", err); }
+    try { modeEmploi(); } catch (err) { console.error("Livre d'or, mode d'emploi :", err); }
     try { suite(livre); } catch (err) { console.error("Livre d'or, lecture à la suite :", err); }
   });
 })();

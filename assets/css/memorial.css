@@ -404,7 +404,7 @@ summary::-webkit-details-marker { display: none; }
 
 /* ---------- Impression ---------- */
 @media print {
-  .barre-lecture, nav, .no-print, .commemoration, .livre-or .l-nav, .livre-or .l-fin, .livre-or .l-ecrire, .livre-or .l-form, .livre-or .lo-ecr-haut, .lo-suite-btn, #lo-partage { display: none !important; }
+  .barre-lecture, nav, .no-print, .commemoration, .livre-or .lo-aide, .livre-or .l-nav, .livre-or .l-fin, .livre-or .l-ecrire, .livre-or .l-form, .livre-or .lo-ecr-haut, .lo-suite-btn, #lo-partage { display: none !important; }
   body { background: #fff; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .photo-carte img { filter: none; }
@@ -426,3 +426,12 @@ summary::-webkit-details-marker { display: none; }
   #haut .ouverture-texte > .avant-photo{order:1}
   #haut .ouverture-grille > figure{order:2;margin:1.75rem 0 .25rem}
 }
+
+/* Mode d'emploi du livre : la phrase au-dessus des pages, le coin qui se soulève une fois */
+.livre-or .lo-aide { margin: 0.6rem 0 -0.5rem; text-align: center; font: italic 500 1.08rem/1.45 var(--lo-serif); color: var(--or-texte); transition: opacity 0.5s ease, visibility 0.5s; }
+.livre-or .lo-aide[hidden] { display: none; }
+.livre-or .lo-aide-lue { opacity: 0; visibility: hidden; }
+.livre-or .l-vue.lo-geste::after { right: 0; transition: width 0.7s ease, height 0.7s ease; background: linear-gradient(315deg, var(--lo-fond) 0 50%, #ddd1b4 50%, #f3ecdc 72%, var(--lo-papier)); }
+.livre-or .l-vue.lo-geste.coin-d::after { width: 76px; height: 76px; }
+.livre-or .lo-aide { text-wrap: balance; }
+@media (max-width: 759px) { .livre-or .lo-aide { font-size: 0.98rem; } }
