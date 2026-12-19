@@ -27,6 +27,10 @@
     {
       "source": "/admin",
       "destination": "/livre-or/admin.html"
+    },
+    {
+      "source": "/livre-d-or",
+      "destination": "/livre-d-or.html"
     }
   ],
   "headers": [

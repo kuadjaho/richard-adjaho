@@ -42,7 +42,7 @@ window.HERITAGE = {
    }
   ],
   "famille": {
-   "epouse": "Agnès Avognon Adjaho (ambassadrice du Bénin en Italie et près le Saint-Siège en 2019)",
+   "epouse": "Agnès Avognon Adjaho (ambassadrice du Bénin près le Saint-Siège en 2019)",
    "enfants": "Quatre enfants"
   },
   "partis": [

@@ -140,7 +140,8 @@ const render=()=>{gen++;busy=false;TP=null;$('wt').textContent=rows.length?(rows
   if(p.drag){if(TP){const vit=performance.now()-p.lt>120?0:(TP.dir>0?-p.v:p.v);conclure(e.type==='pointerup'&&(TP.t>.4||(vit>.45&&TP.t>.04)))}return}
   if(e.type!=='pointerup')return;const dx=e.clientX-p.x0;
   if(p.calme){if(Math.abs(dx)>50)tourner(vue+p.calme);return}
-  if(p.z&&Math.abs(dx)<8&&Math.abs(e.clientY-p.y0)<8){V_.classList.remove('coin-d','coin-g');tourner(vue+p.z)}};
+  /* Un doigt resté posé (lecture, sélection de texte) ne tourne pas la page. */
+  if(p.z&&(p.souris||performance.now()-p.lt<500)&&Math.abs(dx)<8&&Math.abs(e.clientY-p.y0)<8){V_.classList.remove('coin-d','coin-g');tourner(vue+p.z)}};
  V_.addEventListener('pointerup',lacher);V_.addEventListener('pointercancel',lacher);
  V_.addEventListener('lostpointercapture',e=>{if(ptr&&e.pointerId===ptr.id)lacher(Object.assign(new Event('pointercancel'),{pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY}))});
  V_.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!ptr)V_.classList.remove('coin-d','coin-g')});

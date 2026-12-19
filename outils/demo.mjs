@@ -34,7 +34,7 @@ http.createServer(async (req, res) => {
     res.json = o => { res.setHeader('content-type', 'application/json'); res.end(JSON.stringify(o)); return res; };
     return route(req, res);
   }
-  const p = u.pathname === '/' ? '/index.html' : u.pathname === '/admin' ? '/livre-or/admin.html' : decodeURIComponent(u.pathname);
+  const p = u.pathname === '/' ? '/index.html' : u.pathname === '/admin' ? '/livre-or/admin.html' : u.pathname === '/livre-d-or' ? '/livre-d-or.html' : decodeURIComponent(u.pathname);
   const f = path.join(RACINE, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
   if (!f.startsWith(RACINE + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.statusCode = 404; return res.end('Introuvable'); }
   res.setHeader('content-type', TYPES[path.extname(f)] || 'application/octet-stream');

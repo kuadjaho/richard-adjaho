@@ -21,7 +21,8 @@
 
   // On partage toujours l'adresse officielle du site, même depuis une version d'essai.
   const officielle = document.querySelector('link[rel="canonical"]')?.href;
-  const ADRESSE = (officielle || location.origin + location.pathname) + "#livre-or";
+  // /livre-d-or porte l'image de partage du livre, puis mène à la section.
+  const ADRESSE = new URL("/livre-d-or", officielle || location.origin).href;
   const INVITATION = "Livre d'or en mémoire de Richard Kokou Adjaho (1949–2009). Vous pouvez y laisser un mot : " + ADRESSE;
 
   // Crée un élément. Le texte passe toujours par textContent : rien de ce qu'écrit un visiteur n'est interprété.

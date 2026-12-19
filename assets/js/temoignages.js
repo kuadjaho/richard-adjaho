@@ -93,8 +93,8 @@
             <figcaption class="mt-2 text-xs text-[--encre-2]">${esc(citHeritageAdmin.auteur)}, <cite>${esc((citHeritageAdmin.source || "").split(" (")[0])}</cite></figcaption>
           </figure>` : ""}
           <p class="mt-4 text-[0.95rem] leading-relaxed text-gray-700">
-            Époux d'Agnès Avognon Adjaho, qui a représenté le Bénin comme ambassadrice en
-            Italie et près le Saint-Siège, il laisse quatre enfants, et cette phrase de son
+            Époux d'Agnès Avognon Adjaho, qui a représenté le Bénin comme ambassadrice
+            près le Saint-Siège, il laisse quatre enfants, et cette phrase de son
             témoin&nbsp;:
             <em>«&nbsp;On ne s'ennuie jamais en compagnie du ministre Richard Adjaho&nbsp;!&nbsp;»</em></p>
         </article>
